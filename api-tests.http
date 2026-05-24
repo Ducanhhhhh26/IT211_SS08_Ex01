@@ -1,0 +1,47 @@
+### 1. Xem tồn kho (Bất kỳ user nào cũng xem được)
+GET http://localhost:8080/api/products/inspect
+X-User: Alice
+X-Role: STAFF
+
+### 2. Nhập kho 50 chiếc iPhone 15
+POST http://localhost:8080/api/products/stock-in
+X-User: Alice
+X-Role: STAFF
+Content-Type: application/json
+
+{
+  "sku": "IPHONE15",
+  "quantity": 50
+}
+
+### 3. Xuất kho 10 chiếc Samsung S24
+POST http://localhost:8080/api/products/stock-out
+X-User: Bob
+X-Role: STAFF
+Content-Type: application/json
+
+{
+  "sku": "SAMSUNG24",
+  "quantity": 10
+}
+
+### 4. Bẫy lỗi Validation: Cố tình truyền số âm
+POST http://localhost:8080/api/products/stock-in
+X-User: Alice
+X-Role: STAFF
+Content-Type: application/json
+
+{
+  "sku": "IPHONE15",
+  "quantity": -5
+}
+
+### 5. Xoá sản phẩm với quyền STAFF (Sẽ bị lỗi 403 Forbidden do Aspect chặn)
+DELETE http://localhost:8080/api/products/1
+X-User: Alice
+X-Role: STAFF
+
+### 6. Xoá sản phẩm với quyền ADMIN (Thành công)
+DELETE http://localhost:8080/api/products/2
+X-User: Boss
+X-Role: ADMIN
